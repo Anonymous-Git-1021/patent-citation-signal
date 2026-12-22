@@ -1,0 +1,7 @@
+*.parquet
+*.log
+JPIM_Collection*
+lens_*
+.env
+__pycache__/
+results*/
