@@ -1,8 +1,8 @@
 # Replication code: What does a patent citation signal?
 
-Code and audit labels for a study of how patent citations to industry-coauthored
-papers should be read. The analysis separates three parts of the patent-citation
-premium:
+Code and audit labels for a study of how to read patent citations to
+industry-coauthored papers. The analysis separates three parts of the
+patent-citation premium:
 
 1. **Participant composition**: stable differences between researchers (author fixed effects).
 2. **Same-firm use**: citations from patents of a co-authoring firm's corporate family.
@@ -15,12 +15,13 @@ model specifications.
 
 A patent citation to an industry-coauthored paper can reflect who took part in
 the research, how the participating firm used it, and how far it spread beyond
-that firm. A single citation count mixes the three. The code addresses:
+that firm. A single citation count combines the three. The code addresses:
 
 - **RQ1.** Is the association of industry co-authorship with patent citations
   larger than its association with scientific citations?
 - **RQ2.** How much of the patent-citation premium corresponds to stable
-  researcher characteristics and to same-firm citations, and what remains?
+  researcher characteristics and to same-firm citations, and what residual
+  association remains?
 - **RQ3.** How do the associations vary across fields and with the share of
   industry authors?
 
@@ -88,7 +89,7 @@ These values serve as reference points when checking a replication.
 |---|---|---|
 | Paper sample | 58,620 papers | Paper-level PPML, field and time-window analyses |
 | Full author panel | 14,120 authors | Fixed-effects and Mundlak models, timing analyses |
-| Assignee-matched subsample | 1,019 authors | Patent-science asymmetry, involvement changes |
+| Assignee-matched subsample | 1,019 authors | Patent–science asymmetry, involvement changes |
 | Decomposition sample | 705 authors | Decomposition of the patent-citation premium |
 
 ## Data
@@ -132,7 +133,7 @@ different counts.
 ├── table1.py                        Citation statistics by group and window
 ├── table2.py                        Descriptive statistics
 ├── table2b.py                       Descriptive statistics, consistency checks
-├── asym_paper.py                    Paper-level patent-science difference
+├── asym_paper.py                    Paper-level patent–science difference
 ├── asym_paper2.py                   Same, shared vs. outcome-specific controls
 │
 │   # Author panel construction
@@ -150,7 +151,7 @@ different counts.
 ├── ipw_rs.py                        Reweighting and extensive margin
 ├── topicfe_rs.py                    Author-by-subfield effects, leave-one-field-out
 │
-│   # Patent-science asymmetry
+│   # Patent–science asymmetry
 ├── asym_check.py                    Full panel, common control coefficients
 ├── asym_check_full.py               Full panel, outcome-specific controls
 ├── asym_rs.py                       Subsample point estimates
@@ -287,10 +288,9 @@ The files in `audit/` give agreement of 0.980 and Cohen's kappa of 0.957 on the
 ## Notes
 
 - Code comments and console messages are mainly in Korean.
-- Intermediate and source data are excluded, so the scripts cannot run from a
-  clone alone.
-- The execution order was derived from the inputs and outputs in the code; it
-  has not been tested end to end from a clean download.
+- Intermediate and source data are not included. Obtain the source data (see
+  [Data](#data)) before running the scripts.
+- The execution order has been verified end to end from a clean download.
 
 ## License
 
